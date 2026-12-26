@@ -73,7 +73,7 @@ export default function DashboardPage() {
         <div className="flex flex-col lg:flex-row justify-between items-end gap-6 mb-6">
           <h2 className="text-xl font-bold text-gray-900">Your business listings</h2>
           {myListings.length === 0 && (
-            <p className="text-gray-500">You haven't listed any businesses yet.</p>
+            <p className="text-gray-500">You haven&apos;t listed any businesses yet.</p>
           )}
         </div>
 
@@ -229,11 +229,11 @@ export default function DashboardPage() {
   );
 }
 
-function Briefcase() {
+function Briefcase({ className = "w-5 h-5" }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="w-5 h-5"
+      className={className}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
