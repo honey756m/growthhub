@@ -1,6 +1,15 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 
-export function Footer() {
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const currentYear = await getCurrentYear();
+
   return (
     <footer className="border-t border-gray-100 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -28,7 +37,7 @@ export function Footer() {
           </div>
 
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} GrowthHub. Helping entrepreneurs grow.
+            &copy; {currentYear} GrowthHub. Helping entrepreneurs grow.
           </p>
         </div>
       </div>
